@@ -70,25 +70,38 @@ Everything Zenith needs comes with the setup program.
 For x86_64, with PipeWire. Zenith uses these, from your distribution's
 packages:
 [`gpu-screen-recorder`](https://git.dec05eba.com/gpu-screen-recorder/about/),
-`ffmpeg`, `mpv` and Qt 6 (`qt6-declarative`). The programs are built on Arch,
-so they want a recent Qt 6.
+`ffmpeg` and `mpv` (its library, `libmpv`).
+
+#### Arch and its relatives
+
+Build the package from the [source](https://github.com/Draysh/zenith). It
+uses the system's Qt, brings in what Zenith needs, and is updated like any
+other package:
+
+```sh
+git clone https://github.com/Draysh/zenith
+cd zenith/dist/arch && makepkg -si
+systemctl --user enable --now zenithd
+```
+
+#### Any other distribution
+
+The download brings its own Qt, so it does not matter which one your system
+has, or whether it can be changed (as on Bazzite). It is built on Arch, so
+it wants a distribution about as new as the release.
 
 1. From the [newest release](https://github.com/Draysh/zenith-releases/releases/latest),
    download `zenith-<version>-linux-x86_64.tar.gz`.
-2. Unpack it and put the files in place:
+2. Unpack it and run the `install.sh` in it. It installs for your user only:
 
    ```sh
    tar -xzf zenith-*-linux-x86_64.tar.gz
-   install -Dm755 zenithd zenith-clips -t ~/.local/bin
-   mkdir -p ~/.local/share/applications
-   sed "s|^Exec=zenith-clips\$|Exec=$HOME/.local/bin/zenith-clips|" zenith-clips.desktop \
-       > ~/.local/share/applications/zenith-clips.desktop
-   install -Dm644 zenithd.service -t ~/.config/systemd/user
-   systemctl --user enable --now zenithd
+   ./zenith-*-linux-x86_64/install.sh
    ```
 
-3. Bind a key to `zenithd save` in your desktop's keyboard settings, and
-   open Zenith from the launcher.
+3. Open Zenith from the launcher, and pick your clip key in Settings. Where
+   the desktop cannot hold the key for Zenith, bind one to `zenithd save` in
+   its keyboard settings.
 
 `zenithd doctor` says whether everything is in place.
 
@@ -113,7 +126,7 @@ minisign -Vm zenith-<version>-linux-x86_64.tar.gz -P RWRbpJoO4zv5xIakhl47gZhlVzA
 | File | What it is |
 |---|---|
 | `Zenith-<version>-windows-x86_64-setup.exe` | the setup program for Windows |
-| `zenith-<version>-linux-x86_64.tar.gz` | the two programs for Linux, the launcher entry and the service |
+| `zenith-<version>-linux-x86_64.tar.gz` | Zenith for Linux: the two programs, the Qt they use, and `install.sh` to put them in place |
 | `latest.json` | what installed copies read to see whether there is a newer version |
 | `*.minisig` | the signature of the file it is named after |
 
